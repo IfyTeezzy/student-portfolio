@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me | Ifunanya Celestina Asogwa</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Contact Me</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="projects.html">Projects</a>
+        <a href="planner.html">Academic Planner</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="container">
+
+    <h2>Get In Touch</h2>
+
+    <p>
+        Have a question, collaboration, or opportunity?
+        Feel free to send me a message.
+    </p>
+
+    <form id="contactForm">
+
+        <label for="name">Name</label>
+        <input type="text" id="name">
+
+        <label for="email">Email</label>
+        <input type="text" id="email">
+
+        <label for="phone">Phone Number</label>
+        <input type="text" id="phone">
+
+        <label for="message">Message</label>
+        <textarea id="message" rows="6"></textarea>
+
+        <button type="submit">Send Message</button>
+
+    </form>
+
+</section>
+
+<footer>
+    <p>&copy; 2026 Ifunanya Celestina Asogwa</p>
+</footer>
+
+<script>
+
+document.getElementById("contactForm").addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+    let message = document.getElementById("message").value.trim();
+
+    let emailPattern =
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    let phonePattern =
+    /^[0-9]+$/;
+
+    if(name === "" ||
+       email === "" ||
+       phone === "" ||
+       message === ""){
+        alert("Please fill in all fields.");
+        return;
+    }
+
+    if(!emailPattern.test(email)){
+        alert("Please enter a valid email address.");
+        return;
+    }
+
+    if(!phonePattern.test(phone)){
+        alert("Phone number must contain digits only.");
+        return;
+    }
+
+    alert("Form submitted successfully!");
+
+});
+
+</script>
+
+</body>
+</html>

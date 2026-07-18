@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Planner | Ifunanya Celestina Asogwa</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>Task Planner</h1>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Me</a>
+        <a href="projects.html">Projects</a>
+        <a href="planner.html">Planner</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+</header>
+
+<section class="container">
+
+    <h2>My Interactive Task Planner</h2>
+
+    <div class="planner-box">
+
+        <input
+            type="text"
+            id="taskInput"
+            placeholder="Enter a new task..."
+        >
+
+        <button onclick="addTask()">
+            Add Task
+        </button>
+
+    </div>
+
+    <ul id="taskList"></ul>
+
+</section>
+
+<footer>
+    <p>&copy; 2026 Ifunanya Celestina Asogwa</p>
+</footer>
+
+<script>
+
+function addTask() {
+
+    let taskInput = document.getElementById("taskInput");
+    let taskText = taskInput.value.trim();
+
+    if(taskText === ""){
+        alert("Please enter a task.");
+        return;
+    }
+
+    let li = document.createElement("li");
+
+    li.innerHTML = `
+        <span class="task-text">${taskText}</span>
+
+        <div class="task-buttons">
+            <button class="complete-btn"
+                onclick="completeTask(this)">
+                Complete
+            </button>
+
+            <button class="delete-btn"
+                onclick="deleteTask(this)">
+                Delete
+            </button>
+        </div>
+    `;
+
+    document.getElementById("taskList").appendChild(li);
+
+    taskInput.value = "";
+}
+
+function completeTask(button){
+
+    let task =
+    button.parentElement.previousElementSibling;
+
+    task.classList.toggle("completed");
+}
+
+function deleteTask(button){
+
+    let taskItem =
+    button.parentElement.parentElement;
+
+    taskItem.remove();
+}
+
+</script>
+
+</body>
+</html>
